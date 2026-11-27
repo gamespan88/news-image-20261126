@@ -397,7 +397,7 @@ def sc_bok(w, h):
         d.line([x, int(h * 0.86), x, int(h * 0.90)], fill=(170, 178, 188), width=1)
     text(d, (w - 8, 6), "3.25%", SERIF_B(24), (178, 34, 44), "ra")
     text(d, (w - 8, 34), "+25 POINTS", SANS_B(10), INK, "ra")
-    text(d, (8, h - 14), "BANK OF KOREA", SANS_B(9), GREY)
+    text(d, (52, h - 14), "BANK OF KOREA", SANS_B(9), GREY)
     return im
 
 def sc_taipo(w, h):
