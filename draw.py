@@ -51,15 +51,15 @@ TILES_BIG = [
     (1, "N. AMERICA", "NEW YORK · N. AMERICA · WEATHER", "CONFIRMED",
      "Thanksgiving storm leaves nearly a million Americans without power",
      "Floods and gales hit both coasts; Macy's 100th parade, put off for the first time, now marches on Saturday. BBC, Reuters",
-     "storm"),
+     "storm", "WHY IT MATTERS · It lands on America's busiest travel day."),
     (2, "N. AMERICA", "WASHINGTON · N. AMERICA · TRADE", "OFFICIAL",
      "US proposes new tariffs on 14 partners",
-     "Section 301 duties of 15-25% proposed on China, the EU, India, Japan and 10 more after the overcapacity probe; talks come first. USTR, AP",
-     "tariffs"),
+     "Section 301 duties of 15-25% proposed on China, the EU, India, Japan and 10 more; talks come first. USTR, AP",
+     "tariffs", "WHY IT MATTERS · Import prices could rise within months."),
     (3, "EUROPE", "BRUSSELS · EUROPE · EU SUMMIT", "OFFICIAL",
      "EU leaders end 12-hour summit with no budget deal",
-     "No accord on the EUR 1.6tn 2028-34 budget or a EUR 45bn Ukraine loan; they did pick Spain's De Cos to run the ECB. Reuters, SCMP",
-     "eu"),
+     "No accord on the EUR 1.6tn 2028-34 budget or a EUR 45bn Ukraine loan; De Cos picked to run the ECB. Reuters",
+     "eu", "WHY IT MATTERS · Ukraine's next-year funding is in doubt."),
 ]
 TILES_SMALL = [
     (4, "MIDDLE EAST", "KUWAIT · MIDDLE EAST", "CONFIRMED",
@@ -137,6 +137,9 @@ LIST = [
     (43, "OCEANIA", "Flinders Island: Bushfire razes at least six homes"),
     (44, "N. AMERICA", "Washington: Trump calls revised GDP data 'fake'"),
     (45, "SOUTH ASIA", "Kuno: Cheetah numbers climb to 62 in rewilding project"),
+    (46, "EUROPE", "Warsaw: NATO sends AWACS to watch Polish airspace"),
+    (47, "MIDDLE EAST", "Cairo: Qatar and Egypt's leaders discuss Gaza ceasefire"),
+    (48, "EUROPE", "London: UK sanctions Houthi leaders over Saudi attacks"),
 ]
 KPIS = [
     ("~1m", "US customers without power"),
@@ -254,6 +257,10 @@ def sc_ebola(w, h):
     pts = [(x * w / 175, y * h / 80 + 5) for x, y in pts]
     d.polygon(pts, fill=(196, 178, 128), outline=(120, 100, 60))
     d.ellipse([w * 0.26, h * 0.40, w * 0.32, h * 0.54], fill=(178, 34, 44))
+    # small quarantine tent, bottom left
+    tx, ty = int(w * 0.13), int(h * 0.88)
+    d.polygon([(tx - 13, ty + 5), (tx + 13, ty + 5), (tx, ty - 8)], fill=(240, 240, 240), outline=(150, 40, 40))
+    d.rectangle([tx - 2, ty, tx + 2, ty + 5], fill=(178, 34, 44))
     text(d, (w - 10, 6), "12,000+", SERIF_B(24), (178, 34, 44), "ra")
     text(d, (w - 10, 34), "CASES", SANS_B(11), INK, "ra")
     return im
@@ -294,7 +301,6 @@ def sc_bangkok(w, h):
         d.ellipse([sx, fy - 44 - i * 6, sx + 26, fy - 16 - i * 6], fill=(120, 118, 116))
     d.rectangle([0, int(h * 0.84), w, h], fill=(168, 160, 148))
     text(d, (36, 6), "BANGCHAK DEPOT", SANS_B(10), INK)
-    text(d, (int(w * 0.46), h - 15), "7 HURT", SANS_B(10), (178, 34, 44), "ma")
     return im
 
 def sc_ukraine(w, h):
@@ -337,6 +343,10 @@ def sc_hormuz(w, h):
     # land masses
     d.polygon([(0, int(h * 0.72)), (0, int(h * 0.30)), (int(w * 0.34), int(h * 0.44)), (int(w * 0.30), int(h * 0.72))], fill=(206, 188, 150))
     d.polygon([(w, int(h * 0.72)), (w, int(h * 0.22)), (int(w * 0.62), int(h * 0.40)), (int(w * 0.68), int(h * 0.72))], fill=(206, 188, 150))
+    # second, smaller tanker behind
+    t2x, t2y = int(w * 0.30), int(h * 0.52)
+    d.polygon([(t2x - 15, t2y), (t2x + 15, t2y), (t2x + 10, t2y + 5), (t2x - 10, t2y + 5)], fill=(120, 60, 60))
+    d.rectangle([t2x - 8, t2y - 4, t2x + 6, t2y], fill=(80, 84, 90))
     # tanker
     tx, ty = int(w * 0.47), int(h * 0.60)
     d.polygon([(tx - 26, ty), (tx + 26, ty), (tx + 18, ty + 9), (tx - 18, ty + 9)], fill=(150, 40, 40))
@@ -347,7 +357,7 @@ def sc_hormuz(w, h):
     for a in range(0, 360, 60):
         d.line([mx, my, mx + 11 * math.cos(math.radians(a)), my + 11 * math.sin(math.radians(a))], fill=(30, 32, 38), width=2)
     text(d, (36, 6), "STRAIT OF HORMUZ", SANS_B(9), INK)
-    text(d, (int(w * 0.5), h - 13), "IRGC CLAIM", SANS_B(9), (150, 40, 120), "ma")
+    text(d, (6, h - 12), "IRGC CLAIM", SANS_B(9), (150, 40, 120))
     return im
 
 def sc_kim(w, h):
@@ -360,14 +370,26 @@ def sc_kim(w, h):
     d.ellipse([cx + 8, int(h * 0.78), cx + 22, int(h * 0.92)], fill=(40, 42, 48))
     sx, sy = int(w * 0.82), int(h * 0.22)
     d.polygon([(sx, sy - 9), (sx + 3, sy - 2), (sx + 9, sy - 2), (sx + 4, sy + 2), (sx + 6, sy + 8), (sx, sy + 4), (sx - 6, sy + 8), (sx - 4, sy + 2), (sx - 9, sy - 2), (sx - 3, sy - 2)], fill=(245, 197, 66))
+    # parade soldiers along the bottom right
+    for i in range(4):
+        px = int(w * (0.64 + 0.085 * i)); py = int(h * 0.86)
+        d.ellipse([px - 2, py - 9, px + 2, py - 5], fill=(200, 205, 215))
+        d.rectangle([px - 2, py - 5, px + 2, py + 3], fill=(160, 166, 178))
     text(d, (8, h - 15), "TACTICAL NUKES", SANS_B(10), (255, 214, 90))
     text(d, (36, 6), "PYONGYANG", SANS_B(9), (200, 208, 226))
     return im
 
 def sc_bok(w, h):
     im, d = scene_img(w, h, (238, 242, 246))
+    # bank building at left: pediment + three columns
+    bx = 8
+    d.polygon([(bx, int(h * 0.34)), (bx + 17, int(h * 0.20)), (bx + 34, int(h * 0.34))], fill=(120, 130, 145))
+    for i in range(3):
+        cx = bx + 4 + i * 11
+        d.rectangle([cx, int(h * 0.38), cx + 5, int(h * 0.82)], fill=(120, 130, 145))
+    d.rectangle([bx, int(h * 0.84), bx + 34, int(h * 0.90)], fill=(120, 130, 145))
     # rising chart
-    pts = [(10, int(h * 0.78)), (int(w * 0.30), int(h * 0.66)), (int(w * 0.52), int(h * 0.70)), (int(w * 0.76), int(h * 0.40))]
+    pts = [(52, int(h * 0.78)), (int(w * 0.38), int(h * 0.66)), (int(w * 0.58), int(h * 0.70)), (int(w * 0.80), int(h * 0.40))]
     d.line(pts, fill=(21, 78, 132), width=3)
     ex, ey = pts[-1]
     d.polygon([(ex, ey), (ex - 12, ey + 1), (ex - 3, ey + 10)], fill=(21, 78, 132))
@@ -397,7 +419,7 @@ def sc_taipo(w, h):
         d.ellipse([x - 6, y - 4, x + 6, y + 4], fill=(226, 130, 160))
         d.ellipse([x - 3, y - 6, x + 5, y + 2], fill=(240, 170, 190))
     text(d, (w - 8, 6), "168", SERIF_B(22), (255, 255, 255), "ra")
-    text(d, (8, h - 14), "WANG FUK COURT · 1 YEAR ON", SANS_B(8), (220, 218, 226))
+    text(d, (8, h - 14), "WANG FUK COURT", SANS_B(8), (220, 218, 226))
     return im
 
 SCENES = {
@@ -442,7 +464,7 @@ MAP_ROWS = [
     "                                            ##                                                  ",
 ]
 PINS = {  # tile number -> (x fraction, y fraction) on the map box
-    1: (0.155, 0.24), 2: (0.148, 0.27), 3: (0.475, 0.20), 4: (0.585, 0.36),
+    1: (0.178, 0.222), 2: (0.138, 0.288), 3: (0.475, 0.20), 4: (0.585, 0.36),
     5: (0.545, 0.55), 6: (0.775, 0.62), 7: (0.745, 0.47), 8: (0.560, 0.21),
     9: (0.552, 0.345), 10: (0.615, 0.385), 11: (0.815, 0.27), 12: (0.838, 0.30),
     13: (0.788, 0.41),
@@ -461,6 +483,7 @@ def draw_map(d, x0, y0, w, h):
             if c == "#":
                 cx, cy = x0 + ci * cw, y0 + ri * chh
                 d.ellipse([cx, cy, cx + 2.6, cy + 2.6], fill=(168, 172, 178))
+                d.ellipse([cx + cw / 2, cy + chh / 2, cx + cw / 2 + 2.2, cy + chh / 2 + 2.2], fill=(178, 182, 188))
     for num, (fx, fy) in PINS.items():
         px, py = x0 + fx * w, y0 + fy * h
         tile = next(t for t in TILES_BIG + TILES_SMALL if t[0] == num)
@@ -477,7 +500,7 @@ def chip(d, x, y, word):
     return wdt
 
 def tile_big(d, page, x, y, w, h, t):
-    num, region, kicker, sure, head, body, scene = t
+    num, region, kicker, sure, head, body, scene, wim = t
     d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255), outline=(200, 198, 190))
     sim = SCENES[scene](w - 2, 118)
     page.paste(sim, (x + 1, y + 1))
@@ -490,17 +513,19 @@ def tile_big(d, page, x, y, w, h, t):
     for i, ln in enumerate(lines):
         text(d, (x + 10, ky + 15 + i * 19), ln, SERIF_B(16), INK)
     by = ky + 15 + len(lines) * 19 + 2
-    for i, ln in enumerate(wrap(d, body, SANS(10), w - 20)[:3]):
+    blines = wrap(d, body, SANS(10), w - 20)[:2]
+    for i, ln in enumerate(blines):
         text(d, (x + 10, by + i * 12), ln, SANS(10), (52, 54, 60))
+    text(d, (x + 10, by + len(blines) * 12 + 3), wim, SANS_B(9), RED)
 
 def tile_small(d, page, x, y, w, h, t):
     num, region, kicker, sure, head, body, scene = t
     d.rectangle([x, y, x + w, y + h], fill=(255, 255, 255), outline=(200, 198, 190))
-    sim = SCENES[scene](w - 2, 48)
+    sim = SCENES[scene](w - 2, 44)
     page.paste(sim, (x + 1, y + 1))
     d.ellipse([x + 5, y + 5, x + 25, y + 25], fill=RED)
     text(d, (x + 15, y + 14), str(num), SANS_B(10), (255, 255, 255), "mm")
-    ky = y + 53
+    ky = y + 49
     text(d, (x + 7, ky), kicker, SANS_B(7), GREY)
     chip(d, x + w - 66, ky - 1, sure)
     lines = wrap(d, head, SERIF_B(11), w - 14)[:3]
@@ -517,7 +542,7 @@ def main():
     # top strip
     d.rectangle([0, 0, W, 24], fill=NAVY)
     text(d, (14, 5), "THE WORLD IN ONE DAY", SANS_B(12), (255, 255, 255))
-    text(d, (W - 14, 5), "45 STORIES · NINE REGIONS · ALL FROM THURSDAY 26 NOVEMBER 2026", SANS_B(11), (200, 214, 240), "ra")
+    text(d, (W - 14, 5), "48 STORIES · NINE REGIONS · ALL FROM THURSDAY 26 NOVEMBER 2026", SANS_B(11), (200, 214, 240), "ra")
     # date
     text(d, (14, 34), "Thursday 26 November 2026", SERIF_B(56), NAVY)
     text(d, (W - 14, 108), "Day 330 of 2026 · all times UTC", SANS(10), GREY, "ra")
@@ -559,32 +584,32 @@ def main():
     # big tiles
     bw = int((W - 28 - 18) / 3)
     for i, t in enumerate(TILES_BIG):
-        tile_big(d, page, 14 + i * (bw + 9), 258, bw, 226, t)
+        tile_big(d, page, 14 + i * (bw + 9), 258, bw, 236, t)
     # small tiles, two rows of five
     sw = int((W - 28 - 16) / 5)
     for i, t in enumerate(TILES_SMALL):
         row, col = divmod(i, 5)
-        tile_small(d, page, 14 + col * (sw + 4), 492 + row * 140, sw, 132, t)
+        tile_small(d, page, 14 + col * (sw + 4), 502 + row * 132, sw, 124, t)
     # bottom: map + list
-    text(d, (14, 772), "WHERE IT HAPPENED", SANS_B(11), NAVY)
-    text(d, (150, 774), "pins = picture numbers, coloured by region", SANS(9), GREY)
-    draw_map(d, 14, 792, 452, 158)
+    text(d, (14, 766), "WHERE IT HAPPENED", SANS_B(11), NAVY)
+    text(d, (150, 768), "pins = picture numbers, coloured by region", SANS(9), GREY)
+    draw_map(d, 14, 784, 452, 162)
     lx = 486
-    text(d, (lx, 772), "ALSO ON 26 NOVEMBER — 32 MORE STORIES", SANS_B(11), NAVY)
+    text(d, (lx, 766), "ALSO ON 26 NOVEMBER — 35 MORE STORIES", SANS_B(11), NAVY)
     colw = (W - lx - 14 - 12) / 2
     for ci in range(2):
-        items = LIST[ci * 16:(ci + 1) * 16]
+        items = LIST[:18] if ci == 0 else LIST[18:]
         for ri, (num, region, txt) in enumerate(items):
-            y = 794 + ri * 9.8
+            y = 786 + ri * 9.4
             x = lx + ci * (colw + 12)
             text(d, (x, y), str(num), SANS_B(8), REGION_COL[region])
             for j, ln in enumerate(wrap(d, txt, SANS(8), colw - 16)[:1]):
                 text(d, (x + 15, y), ln, SANS(8), INK)
     # date check
-    d.rectangle([14, 954, W - 14, 990], outline=RED, width=1)
+    d.rectangle([14, 956, W - 14, 992], outline=RED, width=1)
     dl = wrap(d, "DATE CHECK  " + DATE_CHECK, SANS(8), W - 44)
     for i, ln in enumerate(dl[:3]):
-        text(d, (24, 958 + i * 11), ln, SANS(8), (90, 40, 40))
+        text(d, (24, 960 + i * 11), ln, SANS(8), (90, 40, 40))
     text(d, (14, 996), "HOW SURE  OFFICIAL an authority's own word · CONFIRMED two or more outlets · REPORTED one outlet so far · CLAIM one side's account, not verified",
          SANS(8), GREY)
     text(d, (14, 1008), "Sources: ABC · AP · BBC · CNA · Euronews · France 24 · Guardian · KCNA · NPR · Reuters · SCMP · Tasnim · USTR · Yonhap. Timeline: first report in those feeds. Pictures and map drawn in code.",
