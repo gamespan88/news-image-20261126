@@ -140,6 +140,8 @@ LIST = [
     (46, "EUROPE", "Warsaw: NATO sends AWACS to watch Polish airspace"),
     (47, "MIDDLE EAST", "Cairo: Qatar and Egypt's leaders discuss Gaza ceasefire"),
     (48, "EUROPE", "London: UK sanctions Houthi leaders over Saudi attacks"),
+    (49, "EUROPE", "Ibiza: Diesel tanker sinks; one crew member dead"),
+    (50, "AFRICA", "Zambia: Police ban planned opposition protest"),
 ]
 KPIS = [
     ("~1m", "US customers without power"),
@@ -239,6 +241,12 @@ def sc_kuwait(w, h):
     d.line([gx, int(h * 0.62), gx + 26, int(h * 0.30)], fill=(50, 52, 44), width=4)
     d.line([gx - 30, int(h * 0.56), gx - 30, int(h * 0.30)], fill=(50, 52, 44), width=2)
     d.arc([gx - 44, int(h * 0.16), gx - 16, int(h * 0.44)], 300, 60, fill=(50, 52, 44), width=2)
+    # smoke plume + falling shrapnel
+    d.ellipse([int(w * 0.56), int(h * 0.06), int(w * 0.70), int(h * 0.24)], fill=(120, 104, 78))
+    d.ellipse([int(w * 0.62), int(h * 0.02), int(w * 0.74), int(h * 0.16)], fill=(138, 122, 94))
+    for i in range(5):
+        sx, sy = int(w * (0.66 + 0.045 * i)), int(h * (0.44 + 0.09 * i))
+        d.ellipse([sx, sy, sx + 3, sy + 3], fill=(60, 50, 36))
     # drone + intercept burst
     dx, dy = int(w * 0.80), int(h * 0.30)
     d.polygon([(dx - 16, dy), (dx + 16, dy), (dx + 5, dy + 6), (dx - 5, dy + 6)], fill=(40, 40, 44))
@@ -276,6 +284,9 @@ def sc_bogor(w, h):
     # headframe
     d.line([int(w * 0.24), int(h * 0.20), int(w * 0.24), 4], fill=(200, 190, 160), width=3)
     d.line([int(w * 0.10), int(h * 0.20), int(w * 0.38), int(h * 0.20)], fill=(200, 190, 160), width=3)
+    # winch cable + bucket going down the shaft
+    d.line([int(w * 0.24), 6, int(w * 0.24), int(h * 0.40)], fill=(220, 214, 190), width=1)
+    d.rectangle([int(w * 0.24) - 4, int(h * 0.40), int(w * 0.24) + 4, int(h * 0.40) + 6], fill=(200, 160, 60))
     # rescuers with lamps
     for i, fx in enumerate((0.58, 0.74)):
         x, y = int(w * fx), int(h * 0.52)
@@ -333,6 +344,9 @@ def sc_gaza(w, h):
     for i in range(3):
         x, y = int(w * (0.48 + 0.13 * i)), int(h * (0.56 + 0.10 * (i % 2)))
         d.polygon([(x - 13, y + 8), (x + 13, y + 8), (x, y - 8)], fill=(240, 240, 240), outline=(150, 148, 140))
+    for i, fx in enumerate((0.60, 0.82)):
+        x, y = int(w * fx), int(h * (0.86 - 0.05 * i))
+        d.polygon([(x - 9, y + 5), (x + 9, y + 5), (x, y - 6)], fill=(232, 230, 224), outline=(150, 148, 140))
     text(d, (w - 8, 8), "1,000,000", SERIF_B(19), (178, 34, 44), "ra")
     text(d, (w - 8, h - 14), "THREATENED WITH DISPLACEMENT", SANS_B(8), INK, "ra")
     return im
@@ -542,7 +556,7 @@ def main():
     # top strip
     d.rectangle([0, 0, W, 24], fill=NAVY)
     text(d, (14, 5), "THE WORLD IN ONE DAY", SANS_B(12), (255, 255, 255))
-    text(d, (W - 14, 5), "48 STORIES · NINE REGIONS · ALL FROM THURSDAY 26 NOVEMBER 2026", SANS_B(11), (200, 214, 240), "ra")
+    text(d, (W - 14, 5), "50 STORIES · NINE REGIONS · ALL FROM THURSDAY 26 NOVEMBER 2026", SANS_B(11), (200, 214, 240), "ra")
     # date
     text(d, (14, 34), "Thursday 26 November 2026", SERIF_B(56), NAVY)
     text(d, (W - 14, 108), "Day 330 of 2026 · all times UTC", SANS(10), GREY, "ra")
@@ -595,12 +609,12 @@ def main():
     text(d, (150, 768), "pins = picture numbers, coloured by region", SANS(9), GREY)
     draw_map(d, 14, 784, 452, 162)
     lx = 486
-    text(d, (lx, 766), "ALSO ON 26 NOVEMBER — 35 MORE STORIES", SANS_B(11), NAVY)
+    text(d, (lx, 766), "ALSO ON 26 NOVEMBER — 37 MORE STORIES", SANS_B(11), NAVY)
     colw = (W - lx - 14 - 12) / 2
     for ci in range(2):
-        items = LIST[:18] if ci == 0 else LIST[18:]
+        items = LIST[:19] if ci == 0 else LIST[19:]
         for ri, (num, region, txt) in enumerate(items):
-            y = 786 + ri * 9.4
+            y = 784 + ri * 9.0
             x = lx + ci * (colw + 12)
             text(d, (x, y), str(num), SANS_B(8), REGION_COL[region])
             for j, ln in enumerate(wrap(d, txt, SANS(8), colw - 16)[:1]):
